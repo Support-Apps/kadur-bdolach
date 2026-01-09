@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>כדור הבדולח הקסום</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0033 0%, #0d001a 50%, #1a0033 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .bsd {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            font-size: 1.1rem;
+            color: #9d4edd;
+            font-weight: 600;
+            z-index: 100;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #9d4edd, #c77dff, #e0aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #c77dff;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .crystal-ball-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 30px;
+        }
+
+        .crystal-ball {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(255, 255, 255, 0.4) 0%,
+                rgba(157, 78, 221, 0.3) 20%,
+                rgba(100, 50, 150, 0.5) 50%,
+                rgba(50, 20, 80, 0.8) 80%,
+                rgba(20, 10, 40, 1) 100%);
+            box-shadow: 
+                0 0 60px rgba(157, 78, 221, 0.5),
+                0 0 120px rgba(157, 78, 221, 0.3),
+                inset 0 0 60px rgba(157, 78, 221, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crystal-ball::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 15%;
+            width: 30%;
+            height: 20%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.6) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .crystal-ball:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 80px rgba(157, 78, 221, 0.7),
+                0 0 150px rgba(157, 78, 221, 0.4),
+                inset 0 0 80px rgba(157, 78, 221, 0.4);
+        }
+
+        .crystal-ball.thinking {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 60px rgba(157, 78, 221, 0.5),
+                    0 0 120px rgba(157, 78, 221, 0.3);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 100px rgba(199, 125, 255, 0.8),
+                    0 0 200px rgba(199, 125, 255, 0.5);
+            }
+        }
+
+        .ball-text {
+            color: #e0aaff;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 30px;
+            line-height: 1.6;
+            text-shadow: 0 0 20px rgba(224, 170, 255, 0.8);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .ball-text.visible {
+            opacity: 1;
+        }
+
+        .ball-text.thinking-text {
+            font-size: 3rem;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stand {
+            width: 150px;
+            height: 40px;
+            background: linear-gradient(180deg, #4a3060 0%, #2d1b3d 100%);
+            border-radius: 50%;
+            margin: -20px auto 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-section {
+            margin-top: 20px;
+        }
+
+        .question-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-family: 'Heebo', sans-serif;
+            border: 2px solid rgba(157, 78, 221, 0.5);
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .question-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .question-input:focus {
+            border-color: #c77dff;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .ask-btn {
+            margin-top: 15px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Heebo', sans-serif;
+            font-weight: 600;
+            background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .ask-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.5);
+        }
+
+        .ask-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: sparkle 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+        }
+
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .crystal-ball-container {
+                width: 220px;
+                height: 220px;
+            }
+
+            .ball-text {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .stand {
+                width: 120px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="bsd">בס״ד</div>
+
+    <div class="container">
+        <h1>🔮 כדור הבדולח הקסום</h1>
+        <p class="subtitle">שאל אותי כל שאלה ואגלה לך את האמת!</p>
+
+        <div class="crystal-ball-container">
+            <div class="sparkles" id="sparkles"></div>
+            <div class="crystal-ball" id="crystalBall" onclick="askQuestion()">
+                <div class="ball-text" id="ballText">לחץ עליי או שאל שאלה...</div>
+            </div>
+        </div>
+        <div class="stand"></div>
+
+        <div class="input-section">
+            <input type="text" class="question-input" id="questionInput" placeholder="הקלד את שאלתך כאן..." onkeypress="handleKeyPress(event)">
+            <br>
+            <button class="ask-btn" id="askBtn" onclick="askQuestion()">🔮 גלה את התשובה!</button>
+        </div>
+    </div>
+
+    <script>
+        var funnyAnswers = [
+            "בהחלט כן! אבל רק אם תאכל גלידה קודם 🍦",
+            "הכדור אומר... בוא נדבר על זה מחר 😴",
+            "סימנים מצביעים על... רגע, מה הייתה השאלה? 🤔",
+            "התשובה היא 42. תמיד 42.",
+            "כן! לא! אולי! אני מבולבל!",
+            "שאל את אמא, היא יודעת הכל 👩",
+            "הכוכבים אומרים... שהם עסוקים עכשיו ⭐",
+            "100% בטוח שאולי כן או לא",
+            "התשובה נמצאת במקרר 🧊",
+            "נסה שוב אחרי שתקפוץ על רגל אחת 🦩",
+            "הכדור צוחק... חחח 😂",
+            "שאלה טובה! אין לי מושג!",
+            "כל הסימנים מצביעים על... פיצה! 🍕",
+            "התשובה ברורה: עוגיות! 🍪",
+            "אממממ... מה השעה? ⏰",
+            "בוודאות מוחלטת: אפשרי!",
+            "הכדור אומר: לך לישון! 😴",
+            "כן, אבל רק ביום שלישי",
+            "התשובה מסתתרת בגרביים שלך 🧦",
+            "הכוכבים לוחשים: תשתה מים 💧",
+            "סיכוי של 73.6% שאולי!",
+            "הכדור מתבייש לענות 😳",
+            "שאל את הכלב, הוא יודע 🐕",
+            "התשובה היא... דינוזאור! 🦖",
+            "כן! אבל קודם תסדר את החדר",
+            "הקסם אומר: נסה שוב מאוחר יותר",
+            "בהחלט! אם תאמין מספיק חזק ✨",
+            "הכדור חושב... עדיין חושב... 🤯",
+            "התשובה ברורה כמו שוקולד! 🍫",
+            "כל מה שאני יודע זה שאני רעב",
+            "שאלה מעניינת! הנה חתול: 🐱",
+            "הכדור אומר לי לומר לך: יופי!",
+            "ללא ספק, בערך, פחות או יותר",
+            "התשובה נמצאת בקצה הקשת 🌈",
+            "כן! לא! המתן... כן!",
+            "הכדור עושה הפסקה ☕",
+            "סימנים טובים! או רעים! מי יודע!",
+            "התשובה: בננה 🍌",
+            "הכוכבים מתלחששים עליך 👀",
+            "100% אולי!",
+            "הכדור אומר: תחייך! 😊",
+            "כן, אבל רק כשיש ירח מלא 🌕",
+            "התשובה היא ארנב! למה? ככה! 🐰",
+            "שאלה מצוינת! התשובה פחות טובה...",
+            "הכדור הזה לא עונה על שאלות ביום שני",
+            "סימנים מצביעים על גלידה 🍨",
+            "כן! רק אל תספר לאף אחד 🤫",
+            "התשובה טסה לחופשה בהוואי 🏝️",
+            "הכדור אומר: למה לא?",
+            "בטוח! אולי! יכול להיות!",
+            "התשובה רוקדת עכשיו 💃",
+            "שאל שוב אחרי שתאכל ירקות 🥕",
+            "הכוכבים עושים שביתה היום",
+            "כן! עם קצת מזל ושוקולד 🍫",
+            "התשובה מתחבאת מאחוריך! 👻",
+            "הכדור צריך משקפיים לראות את העתיד 👓",
+            "100% ייתכן שכן או שלא",
+            "התשובה היא שיר! 🎵",
+            "אממם... שכחתי מה רצית לשאול",
+            "הכדור אומר: וואו!",
+            "כן, אבל רק עם ריקוד ניצחון 🕺",
+            "התשובה אוהבת פופקורן 🍿",
+            "שאלה טובה! הכדור מתרשם",
+            "סימנים מצביעים על הרפתקה! 🗺️",
+            "כן! הכדור בטוח! אולי...",
+            "התשובה נמצאת בכיס השמאלי",
+            "הכוכבים אומרים: מגניב! 😎",
+            "100% סיכוי לתשובה!",
+            "הכדור חושב שאתה מדהים ✨",
+            "כן! לא! שניהם! אף אחד!",
+            "התשובה אוכלת ארוחת צהריים 🍱",
+            "שאל את הקיר, הוא שומע הכל",
+            "הכדור אומר: תעשה מה שאתה אוהב ❤️",
+            "סימנים טובים מאוד! או לא...",
+            "התשובה היא רוקט! 🚀",
+            "כן, אבל רק עם כובע מצחיק 🎩",
+            "הכדור עייף מכל השאלות 😪",
+            "100% יכול להיות",
+            "התשובה צוחקת איתך 😄",
+            "שאלה חכמה! תשובה טיפשית!",
+            "הכוכבים אומרים: נחמד!",
+            "כן! הכדור מאושר לענות!",
+            "התשובה נמצאת בעננים ☁️",
+            "הכדור אומר: אתה כוכב! ⭐",
+            "סימנים מצביעים על שמחה 😊",
+            "100% בטח! או לא!",
+            "התשובה עושה יוגה 🧘",
+            "כן, אבל רק אם תצחק קודם",
+            "הכדור רואה... חד קרן! 🦄",
+            "התשובה היא קסם! ✨",
+            "שאל שוב אחרי שתקרא ספר 📚",
+            "הכוכבים לומדים לרקוד 💫",
+            "כן! הכדור שמח לעזור!",
+            "התשובה מטיילת בחלל 🌌",
+            "הכדור אומר: אתה מיוחד!",
+            "סימנים מצביעים על כיף! 🎉",
+            "100% תשובה מעניינת!",
+            "התשובה אוהבת חיבוקים 🤗",
+            "כן! עם הרבה נצנצים! ✨",
+            "הכדור רואה עתיד מבריק 🌟"
+        ];
+
+        function createStars() {
+            var starsContainer = document.getElementById('stars');
+            for (var i = 0; i < 100; i++) {
+                var star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = (Math.random() * 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function createSparkles() {
+            var sparklesContainer = document.getElementById('sparkles');
+            sparklesContainer.innerHTML = '';
+            var emojis = ['✨', '⭐', '💫', '🌟'];
+            
+            for (var i = 0; i < 8; i++) {
+                var sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                sparkle.style.left = (Math.random() * 100) + '%';
+                sparkle.style.top = (Math.random() * 100) + '%';
+                sparkle.style.animationDelay = (Math.random() * 0.5) + 's';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
+        function askQuestion() {
+            var input = document.getElementById('questionInput');
+            var ball = document.getElementById('crystalBall');
+            var ballText = document.getElementById('ballText');
+            var askBtn = document.getElementById('askBtn');
+            
+            if (ball.classList.contains('thinking')) return;
+            
+            ball.classList.add('thinking');
+            ballText.classList.remove('visible');
+            askBtn.disabled = true;
+            
+            setTimeout(function() {
+                ballText.textContent = '🔮';
+                ballText.classList.add('visible', 'thinking-text');
+            }, 100);
+            
+            createSparkles();
+            
+            setTimeout(function() {
+                var randomAnswer = funnyAnswers[Math.floor(Math.random() * funnyAnswers.length)];
+                ballText.classList.remove('thinking-text');
+                ballText.textContent = randomAnswer;
+                ball.classList.remove('thinking');
+                askBtn.disabled = false;
+                input.value = '';
+                createSparkles();
+            }, 2000);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                askQuestion();
+            }
+        }
+
+        createStars();
+        document.getElementById('ballText').classList.add('visible');
+    </script>
+</body>
+</html>
